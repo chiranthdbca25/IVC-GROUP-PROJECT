@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Shores | Ultra Luxury Resort</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0077b6;
+            --secondary: #00b4d8;
+            --dark: #023e8a;
+            --light: #f8fafb;
+            --success: #27ae60;
+            --glass: rgba(255, 255, 255, 0.92);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        
+        body { 
+            background: linear-gradient(-45deg, #03045e, #023e8a, #0077b6, #00b4d8);
+            background-size: 400% 400%;
+            animation: oceanFlow 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes oceanFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar { display: flex; justify-content: center; align-items: center; max-width: 1200px; margin: 0 auto; color: white; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 4px; }
+
+        .hero {
+            height: 45vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            display: flex; justify-content: center; align-items: center; color: #fff; text-align: center;
+        }
+
+        .hero h1 { font-size: 3rem; text-transform: uppercase; letter-spacing: 6px; }
+
+        .booking-container {
+            max-width: 950px;
+            margin: -60px auto 50px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .room-preview-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            background: rgba(241, 245, 249, 0.8);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .room-img {
+            width: 100%; height: 220px; border-radius: 15px; object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        h2.section-title { margin: 25px 0 15px; color: var(--dark); font-size: 1rem; border-left: 5px solid var(--primary); padding-left: 15px; text-transform: uppercase; }
+
+        .booking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; color: #555; }
+        input, select { width: 100%; padding: 12px; border: 1.5px solid #e2e8f0; border-radius: 12px; outline: none; transition: 0.3s; background: #fff; }
+        
+        #guest-list-inputs {
+            background: rgba(0,0,0,0.03);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .addons-flex { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+        .addon-item { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.85rem; background: white; padding: 10px 18px; border-radius: 30px; border: 1px solid #eee; }
+
+        .price-summary-card {
+            background: var(--dark);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .price-summary-card h1 { font-size: 2.2rem; color: #4cc9f0; }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff; border: none; padding: 18px; border-radius: 15px;
+            font-weight: 700; cursor: pointer; width: 100%; margin-top: 25px; font-size: 1.1rem;
+            text-transform: uppercase; letter-spacing: 2px; transition: 0.3s;
+        }
+
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; backdrop-filter: blur(8px); }
+        .modal-content { background: #fff; border-radius: 25px; max-width: 650px; width: 95%; max-height: 90vh; overflow-y: auto; }
+
+        .receipt-header { background: var(--dark); color: white; padding: 30px; text-align: center; border-radius: 25px 25px 0 0; }
+        .receipt-body { padding: 30px; }
+        .receipt-row { display: flex; justify-content: space-between; border-bottom: 1px solid #f0f0f0; padding: 8px 0; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #receiptModal, #receiptModal * { visibility: visible; }
+            #receiptModal { position: absolute; left: 0; top: 0; width: 100%; display: block !important; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar"><div class="logo">LUMINA SHORES</div></nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Luxury Night Stay</h1>
+            <p>Welcome to Paradise</p>
+        </div>
+    </section>
+
+    <main class="booking-container">
+        <h2 class="section-title">1. Select Your Sanctuary</h2>
+        <div class="room-preview-box">
+            <img id="room-display-img" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" class="room-img">
+            <div>
+                <h3 id="room-display-name" style="color: var(--primary);">Standard Room</h3>
+                <p id="room-display-desc" style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">Elegantly designed for comfort and peace.</p>
+                <select id="room-type" onchange="updateRoomPreview()">
+                    <option value="5000" data-img="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" data-desc="Elegantly designed for comfort and peace.">Standard Room (₹5,000)</option>
+                    <option value="7500" data-img="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" data-desc="Panoramic sea views and luxury butler service.">Azure Deluxe Suite (₹7,500)</option>
+                    <option value="15000" data-img="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80" data-desc="Private infinity pool and over-water deck.">Presidential Water Villa (₹15,000)</option>
+                </select>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. Stay Details</h2>
+        <div class="booking-grid">
+            <div class="form-group"><label>Check-In</label><input type="date" id="checkin"></div>
+            <div class="form-group"><label>Check-Out</label><input type="date" id="checkout"></div>
+            <div class="form-group">
+                <label>Adults</label>
+                <select id="adults" onchange="generateGuestInputs()">
+                    <option value="1">1 Adult</option>
+                    <option value="2" selected>2 Adults</option>
+                    <option value="3">3 Adults (+₹2,000)</option>
+                    <option value="4">4 Adults (+₹4,000)</option>
+                </select>
+            </div>
+        </div>
+
+        <h2 class="section-title">3. Guest Verification</h2>
+        <div id="guest-list-inputs"></div>
+
+        <h2 class="section-title">4. Personalize & Pay</h2>
+        <div class="addons-flex">
+            <label class="addon-item"><input type="checkbox" class="addon-price" value="2000" checked> 🍳 Breakfast (₹2,000)</label>
+            <label class="addon-item"><input type="checkbox" class="addon-price" value="5000"> 🧘 Luxury Spa (₹5,000)</label>
+        </div>
+
+        <div class="booking-grid">
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="payment-mode" onchange="calculate()">
+                    <option value="UPI">UPI / Scan & Pay</option>
+                    <option value="Card">Credit Card (10% OFF)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="price-summary-card">
+            <div><p style="font-size: 0.75rem; opacity: 0.8;">TOTAL PAYABLE</p><h1 id="total-price">₹0</h1></div>
+            <button class="submit-btn" style="width: auto; padding: 15px 40px; margin-top: 0;" onclick="startPayment()">Book Now</button>
+        </div>
+    </main>
+
+    <div id="scannerModal" class="modal">
+        <div class="modal-content" style="text-align: center; padding: 40px;">
+            <h3>Scan to Secure Booking</h3>
+            <img src="image.jpeg" style="width: 250px; margin: 20px auto; border-radius: 15px;">
+            <h2 id="scanAmt" style="color: var(--primary);"></h2>
+            <button class="submit-btn" onclick="processPayment()">I Have Paid</button>
+        </div>
+    </div>
+
+    <div id="processingModal" class="modal">
+        <div class="modal-content" style="text-align: center; padding: 50px;">
+            <div style="border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+            <h3>Verifying Transaction...</h3>
+        </div>
+    </div>
+
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <div class="receipt-header">
+                <h2>BOOKING CONFIRMED</h2>
+                <p id="tid"></p>
+            </div>
+            <div class="receipt-body">
+                <div id="bill-details"></div>
+                <h4 style="margin-top: 20px; border-bottom: 2px solid #eee;">Verified Guest List</h4>
+                <div id="verified-guests" style="margin-top: 10px; font-size: 0.9rem;"></div>
+                <div class="receipt-row" style="margin-top: 20px; font-weight: 800; font-size: 1.2rem; color: var(--primary);">
+                    <span>Total Paid:</span><span id="finalAmt"></span>
+                </div>
+                <div class="no-print" style="display: flex; gap: 10px; margin-top: 30px;">
+                    <button class="submit-btn" onclick="window.print()">Print Receipt</button>
+                    <button class="submit-btn" style="background:#eee; color:#333;" onclick="location.reload()">Finish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style> @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } </style>
+
+    <script>
+        function updateRoomPreview() {
+            const select = document.getElementById('room-type');
+            const option = select.options[select.selectedIndex];
+            document.getElementById('room-display-img').src = option.getAttribute('data-img');
+            document.getElementById('room-display-name').textContent = option.text.split(' (')[0];
+            document.getElementById('room-display-desc').textContent = option.getAttribute('data-desc');
+            calculate();
+        }
+
+        function generateGuestInputs() {
+            const adults = document.getElementById('adults').value;
+            const container = document.getElementById('guest-list-inputs');
+            container.innerHTML = '';
+            for(let i=1; i<=adults; i++) {
+                container.innerHTML += `<div class="form-group">
+                    <label>Guest ${i} Full Name</label>
+                    <input type="text" class="guest-name" placeholder="Enter Name" required>
+                </div>`;
+            }
+            calculate();
+        }
+
+        function calculate() {
+            const cin = new Date(document.getElementById('checkin').value);
+            const cout = new Date(document.getElementById('checkout').value);
+            const nights = Math.max(1, Math.ceil((cout - cin) / (1000 * 60 * 60 * 24)));
+            
+            let total = nights * parseInt(document.getElementById('room-type').value);
+            const adultCount = parseInt(document.getElementById('adults').value);
+            if(adultCount > 2) total += (adultCount - 2) * 2000 * nights;
+
+            document.querySelectorAll('.addon-price:checked').forEach(box => total += parseInt(box.value));
+            if(document.getElementById('payment-mode').value === "Card") total *= 0.9;
+
+            document.getElementById('total-price').textContent = "₹" + Math.floor(total).toLocaleString('en-IN');
+            return { total, nights, cin, cout };
+        }
+
+        function startPayment() {
+            const names = document.querySelectorAll('.guest-name');
+            for(let n of names) if(!n.value) return alert("Please enter all guest names.");
+            
+            if(document.getElementById('payment-mode').value === "UPI") {
+                document.getElementById('scanAmt').textContent = document.getElementById('total-price').textContent;
+                document.getElementById('scannerModal').style.display = "flex";
+            } else {
+                processPayment();
+            }
+        }
+
+        function processPayment() {
+            document.getElementById('scannerModal').style.display = "none";
+            document.getElementById('processingModal').style.display = "flex";
+            setTimeout(() => {
+                document.getElementById('processingModal').style.display = "none";
+                showReceipt();
+            }, 2500);
+        }
+
+        function showReceipt() {
+            const data = calculate();
+            const names = Array.from(document.querySelectorAll('.guest-name')).map(i => i.value);
+            document.getElementById('tid').textContent = "Transaction ID: LS-" + Math.random().toString(36).substr(2, 9).toUpperCase();
+            document.getElementById('bill-details').innerHTML = `
+                <div class="receipt-row"><span>Stay</span><span>${data.nights} Night(s)</span></div>
+                <div class="receipt-row"><span>Dates</span><span>${data.cin.toDateString()} - ${data.cout.toDateString()}</span></div>
+                <div class="receipt-row"><span>Room</span><span>${document.getElementById('room-type').options[document.getElementById('room-type').selectedIndex].text}</span></div>
+            `;
+            document.getElementById('verified-guests').innerHTML = names.map((n, i) => `<div>${i+1}. ${n}</div>`).join('');
+            document.getElementById('finalAmt').textContent = "₹" + Math.floor(data.total).toLocaleString('en-IN');
+            document.getElementById('receiptModal').style.display = "flex";
+        }
+
+        // Init
+        const d = new Date();
+        document.getElementById('checkin').value = d.toISOString().split('T')[0];
+        d.setDate(d.getDate() + 1);
+        document.getElementById('checkout').value = d.toISOString().split('T')[0];
+        
+        ['checkin', 'checkout', 'room-type', 'adults', 'payment-mode'].forEach(id => {
+            document.getElementById(id).addEventListener('change', calculate);
+        });
+        document.querySelectorAll('.addon-price').forEach(el => el.addEventListener('change', calculate));
+        
+        generateGuestInputs();
+        updateRoomPreview();
+    </script>
+</body>
+</html>
